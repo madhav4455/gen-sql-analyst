@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generative SQL Analyst</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Generative SQL Analyst 📊</h1>
+    <p>Visualize your sales trends and get smart insights!</p>
+  </header>
+
+  <main>
+    <div class="input-section">
+      <label for="months">Enter number of months:</label>
+      <input type="number" id="months" value="3" min="1" max="12">
+      <button id="generateBtn">Generate Trend</button>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="salesChart"></canvas>
+    </div>
+
+    <div id="insights" class="insights"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Gen-SQL Analyst | Built with Flask & Chart.js</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
