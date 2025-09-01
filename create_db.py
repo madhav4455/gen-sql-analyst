@@ -1,30 +1,37 @@
 import sqlite3
-import random
-from datetime import datetime, timedelta
 
 conn = sqlite3.connect("db.sqlite3")
 cursor = conn.cursor()
 
-# Drop existing table (optional: only if you want fresh data)
+# Drop old table (if exists)
 cursor.execute("DROP TABLE IF EXISTS sales_data")
 
-# Create table
+# Create table with product column
 cursor.execute("""
 CREATE TABLE sales_data (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     date TEXT,
+    product TEXT,
     sales INTEGER
 )
 """)
 
-# Generate 1 year of daily sales
-start_date = datetime.now() - timedelta(days=365)
-for i in range(365):
-    date = (start_date + timedelta(days=i)).strftime("%Y-%m-%d")
-    sales = random.randint(50, 200)  # random sales per day
-    cursor.execute("INSERT INTO sales_data (date, sales) VALUES (?, ?)", (date, sales))
+# Insert sample data
+cursor.executemany("""
+INSERT INTO sales_data (date, product, sales)
+VALUES (?, ?, ?)
+""", [
+    ("2025-01-01", "Laptop", 150),
+    ("2025-02-01", "Laptop", 200),
+    ("2025-03-01", "Laptop", 180),
+    ("2025-01-01", "Phone", 250),
+    ("2025-02-01", "Phone", 300),
+    ("2025-03-01", "Phone", 280),
+])
 
 conn.commit()
 conn.close()
+print("Database created with product column ✅")
 
-print("Database filled with random sales data.")
+
+#create_db.py

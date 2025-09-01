@@ -1,54 +1,43 @@
-const insightsDiv = document.getElementById("insights");
+document.getElementById("showTrend").addEventListener("click", () => {
+    const product = document.getElementById("product").value;
+    const months = document.getElementById("months").value;
 
-document.getElementById("generateBtn").addEventListener("click", async () => {
-  const months = document.getElementById("months").value;
-  
-  try {
-    const response = await fetch(`/sales-trend?months=${months}`);
-    const data = await response.json();
+    fetch(`/sales-trend?product=${product}&months=${months}`)
+        .then(response => response.json())
+        .then(data => {
+            // Display Insights
+            const insightsDiv = document.getElementById("insights");
+            insightsDiv.innerHTML = "<h3>Insights:</h3>" + data.insights.map(i => `<p>${i}</p>`).join("");
 
-    // Update chart
-    const ctx = document.getElementById('salesChart').getContext('2d');
-    if (window.salesChart && typeof window.salesChart.destroy === 'function') {
-      window.salesChart.destroy();
-    }
-    window.salesChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: data.months || [],
-        datasets: [{
-          label: 'Sales',
-          data: data.sales || [],
-          borderColor: '#4b6cb7',
-          backgroundColor: 'rgba(75, 108, 183, 0.2)',
-          tension: 0.4,
-          fill: true,
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: { 
-          legend: { display: true }, 
-          title: { display: true, text: 'Sales Trend', font: { size: 18 } } 
-        },
-        scales: { y: { beginAtZero: true } }
-      }
-    });
+            // Draw Chart
+            const ctx = document.getElementById("salesChart").getContext("2d");
+            if (window.salesChartInstance) window.salesChartInstance.destroy();
 
-    // Show insights safely
-    insightsDiv.innerHTML = "";
-    if (data.insights && Array.isArray(data.insights) && data.insights.length > 0) {
-      data.insights.forEach(insight => {
-        const p = document.createElement("p");
-        p.textContent = insight;
-        insightsDiv.appendChild(p);
-      });
-    } else {
-      insightsDiv.textContent = "No insights available for the selected months.";
-    }
-
-  } catch (err) {
-    console.error("Error fetching sales trend:", err);
-    insightsDiv.textContent = "Failed to fetch sales data. Please try again.";
-  }
+            window.salesChartInstance = new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: data.months,
+                    datasets: [{
+                        label: `${product} Sales`,
+                        data: data.sales,
+                        backgroundColor: "rgba(75, 192, 192, 0.2)",
+                        borderColor: "rgba(75, 192, 192, 1)",
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: true },
+                        title: { display: true, text: `Sales Trend for ${product}` }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        })
+        .catch(err => console.error("Error fetching sales trend:", err));
 });
