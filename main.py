@@ -101,3 +101,14 @@ if __name__ == "__main__":
 #git remote add origin https://github.com/madhav4455/gen-sql-analyst.git
 #git branch -M main
 #git push -u origin main
+
+
+
+## Check current remote URL
+#git remote -v
+
+# Update remote URL to new name
+#git remote set-url origin https://github.com/your-username/madhav-sql-analyst.git
+
+# Verify it
+#git remote -v
